@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Agendamento - Psicanálise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* Estilos vazios, mantenha conforme quiser */
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="psicanalista.jpg" alt="Logo Psicanalista" width="100px" />
+                    <h1>CONSULTÓRIO DE PSICANÁLISE E TERAPIA EL JAH VEM</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showSection('hero-section')">Início</a></li>
+                        <li><a href="#" onclick="showSection('features-section')">Serviços</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons" id="auth-buttons">
+                    <button class="btn btn-outline" id="login-btn">Login</button>
+                    <button class="btn btn-primary" id="register-btn">Cadastrar</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-section content-section active" id="hero-section">
+            <div class="hero">
+                <h2>O ATEDIMENTO É TOTALMENTE REMOTO.</h2>
+                <p>Saúde física, mental e social que possibilita ao indivíduo desenvolver suas habilidades e enfrentar os desafios da vida.</p>
+                <button class="btn btn-primary" id="schedule-now-btn">Agendar Agora</button>
+            </div>
+        </section>
+
+        <section class="features-section content-section" id="features-section">
+            <div class="section-title">
+                <h2>Nossa Missão</h2>
+                <p>Oferecemos abordagens terapêuticas cientificamente aprovadas para recuperação da saúde mental.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>Psicanálise</h3>
+                    <p>Investigação minuciosa das dinâmicas inconscientes, harmonizando conflitos internos e promovendo o desenvolvimento integral.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>Privacidade Total</h3>
+                    <p>Análise dos processos psíquicos, fortalecendo o crescimento emocional e pessoal.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-notes-medical"></i></div>
+                    <h3>Terapia de Casal e Criança</h3>
+                    <p>Promoção da mediação e reconstrução de vínculos, equilibrando relações interpessoais.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="register-section content-section" id="register-section">
+            <div class="form-container">
+                <h2 class="form-title">Cadastro de Paciente</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-nome">Nome Completo</label>
+                        <input type="text" id="reg-nome" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-cpf">CPF (11 dígitos)</label>
+                        <input type="text" id="reg-cpf" class="form-control" maxlength="11" required pattern="\d{11}" />
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-telefone">Telefone (DD) 9 dígitos</label>
+                        <input type="text" id="reg-telefone" class="form-control" placeholder="(DD) 9XXXX-XXXX" maxlength="15" required oninput="maskPhone(this)" />
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-senha">Senha (13 dígitos)</label>
+                        <input type="password" id="reg-senha" class="form-control" maxlength="13" required pattern=".{13}" />
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-confirmar-senha">Confirmar Senha (13 dígitos)</label>
+                        <input type="password" id="reg-confirmar-senha" class="form-control" maxlength="13" required pattern=".{13}" />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Finalizar Cadastro</button>
+                    <p class="text-center mt-3">
+                        <a href="#" onclick="showSection('login-section')">Já tem conta? Faça Login</a>
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <section class="login-section content-section" id="login-section">
+            <div class="form-container">
+                <h2 class="form-title">Login no Sistema</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email / CPF</label>
+                        <input type="text" id="login-email" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="login-senha">Senha</label>
+                        <input type="password" id="login-senha" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                    <p class="text-center mt-3"><a href="#" onclick="showSection('register-section')">Novo Cadastro</a></p>
+                    <p class="text-center mt-3"><a href="#" id="redefine-senha-btn">Esqueci a Senha</a></p>
+                </form>
+            </div>
+        </section>
+
+        <section class="dashboard content-section" id="patient-dashboard">
+            <div class="dashboard-header">
+                <h2>Área do Paciente</h2>
+                <div id="patient-pix-info"></div>
+                <button class="btn btn-primary" id="paciente-agendar-btn"><i class="fas fa-calendar-plus"></i> Novo Agendamento</button>
+            </div>
+            <div class="dashboard-cards">
+                <div class="dashboard-card">
+                    <h3>Próxima Consulta</h3>
+                    <p id="next-appointment-info">Nenhuma agendada.</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Status de Pagamento</h3>
+                    <p id="payment-status-info" class="status-pending">Pendente.</p>
+                </div>
+            </div>
+            <div class="appointments-table">
+                <h3>Meus Agendamentos</h3>
+                <table id="patient-appointments-table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Hora</th>
+                            <th>Psicanalista</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- ADICIONEI O QR CODE AQUI -->
+            <div id="qrContainer" style="margin-top:20px; text-align:center;">
+                <h3>Seu QR Code:</h3>
+                <div id="qrcode"></div>
+            </div>
+
+        </section>
+
+        <section class="dashboard content-section" id="analyst-dashboard">
+            <div class="dashboard-header">
+                <h2>Área do Psicanalista: <span id="analyst-name"></span></h2>
+            </div>
+            <div class="appointments-table mb-4">
+                <h3>Meus Agendamentos</h3>
+                <table id="analyst-appointments-table">
+                    <thead>
+                        <tr>
+                            <th>Prontuário</th>
+                            <th>Paciente</th>
+                            <th>Data/Hora</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Prontuários dos Pacientes</h3>
+                <select id="prontuario-select" class="form-control mb-3" onchange="loadProntuarioContent(this.value)">
+                    <option value="">Selecione um Prontuário</option>
+                </select>
+                <div id="prontuario-content" style="max-height: 400px; overflow-y: auto; border: 1px solid #ddd; padding: 15px;">
+                    <p>Selecione um prontuário para visualizar a Folha de evolução do paciente.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard content-section" id="admin-dashboard">
+            <div class="dashboard-header">
+                <h2>Área do Administrador</h2>
+                <div id="admin-pix-key-management"></div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline" id="admin-backup-btn"><i class="fas fa-download"></i> Fazer Backup</button>
+                    <button class="btn btn-primary" id="admin-register-analyst-btn"><i class="fas fa-user-plus"></i> Cadastrar Profissional</button>
+                </div>
+            </div>
+            <div class="appointments-table mb-4">
+                <h3>Registro Geral de Consultas</h3>
+                <table id="admin-appointments-table">
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Psicanalista</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="dashboard-card" id="admin-management-card" style="display: none;">
+                <h3>Gerenciamento de Administradores (<span id="admin-title-status"></span>)</h3>
+                <table id="admin-list-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <button class="btn btn-primary mt-3" id="admin-add-new-admin-btn">Adicionar Novo Admin</button>
+            </div>
+        </section>
+
+        <section class="payment-container" id="payment-section">
+            <h2 class="form-title">FAÇA O PAGAMENTO E CONFIRMA BOTÃO ABAIXO DE QR CODE.</h2>
+            <div id="patient-pix-info"></div>
+            <p class="text-center">Pagamento sujeito a conferêcia pela administração.</p>
+            <div class="form-group">
+                <label for="pix-key-display">Chave PIX (Simulado)</label>
+                <img src="QR CODE_page-0001.jpg" alt="" width="300px">
+                <input type="text" id="pix-key-display" class="form-control" value="terapeutael07@gmail.com (CPF Psicanalista)" readonly />
+            </div>
+            <p class="text-center" style="font-size: 1.2em; font-weight: 700; color: var(--success);">Valor: R$ 50,00</p>
+
+            <div id="qrContainer" style="margin-top:20px; text-align:center;">
+                <h3>Seu QR Code:</h3>
+                <div id="qrcode"></div>
+            </div>
+
+            <button class="btn btn-success w-100" id="confirm-payment-btn">Confirmar Pagamento (REAL)</button>
+            <button class="btn btn-outline w-100 mt-2" onclick="goBackFromPayment()">Voltar</button>
+        </section>
+    </main>
+
+    <div class="modal" id="schedule-modal">
+        <div class="modal-content">
+            <h3 class="form-title">Agendamento de Consulta</h3>
+            <form id="schedule-form">
+                <div class="form-group">
+                    <label for="schedule-analyst">Escolha o Psicanalista</label>
+                    <select id="schedule-analyst" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="schedule-date">Data (2025-2100)</label>
+                    <input type="date" id="schedule-date" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label>Horário Disponível:</label>
+                    <div class="time-buttons-container" id="available-times"></div>
+                    <input type="hidden" id="schedule-time" required />
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('schedule-modal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Agendar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="redefine-password-modal">
+        <div class="modal-content">
+            <h3 class="form-title">Redefinir Senha</h3>
+            <form id="redefine-password-form">
+                <div class="form-group">
+                    <label for="redefine-email-cpf">Email ou CPF</label>
+                    <input type="text" id="redefine-email-cpf" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label for="redefine-nova-senha">Nova Senha (13 dígitos)</label>
+                    <input type="password" id="redefine-nova-senha" class="form-control" maxlength="13" required pattern=".{13}" />
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('redefine-password-modal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Redefinir</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Consulta Psicanalistica</h3>
+                    <p>Saúde não tem preço.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#">Início</a></li>
+                        <li><a href="#">Serviços</a></li>
+                        <li><a href="#" onclick="showSection('login-section')">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><a href="mailto:terapeutael07@gmail.com"><i class="fas fa-envelope"></i> terapeutael07@gmail.com</a></li>
+                        <li><a href="tel:+5531993171902"><i class="fas fa-phone"></i> (31) 99317-1902</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; CONSULTÓRIO DE PSICANÁLISE E TERAPIA EL JAH VEM. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
